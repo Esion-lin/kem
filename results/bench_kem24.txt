@@ -1,0 +1,17 @@
+R24 Constant-Time KEM Verification, Controlled Dudect Audit & Apple Silicon Benchmarks
+=========================================================================================
+[KEM824 (CT C++17)]        wire=448+376=824 B | alpha=86/100 (86.0%) | orient=2048/2048 PASS
+   RT: CT=500/500 | Full=500/500 (fb=0) | Tamper=50/50 | avg_tries=1.00
+   median us: KeyGen=28086.7 (28.09 ms) | Enc(cached,500)=14.8 | Enc(uncached,50)=154.5 | Dec(CT,500)=78.8
+   Dudect (N=10000/cls, 5 keys, flat): Enc |t_crop95|=0.61 |t_raw|=0.26 (m0=14.6, m1=14.6 us) | Dec |t_crop95|=0.28 |t_raw|=0.39 (m0=78.9, m1=78.9 us)
+[KEM875 (CT C++17)]        wire=485+390=875 B | alpha=85/100 (85.0%) | orient=2048/2048 PASS
+   RT: CT=500/500 | Full=500/500 (fb=0) | Tamper=50/50 | avg_tries=15.27
+   median us: KeyGen=29931.1 (29.93 ms) | Enc(cached,500)=144.8 | Enc(uncached,50)=348.4 | Dec(CT,500)=78.5
+   Dudect (N=10000/cls, 5 keys, flat): Enc |t_crop95|=0.36 |t_raw|=0.15 (m0=14.0, m1=14.0 us) | Dec |t_crop95|=2.06 |t_raw|=1.44 (m0=78.7, m1=78.8 us)
+[KEM797 (CT C++17)]        wire=434+363=797 B | alpha=76/100 (76.0%) | orient=2048/2048 PASS
+   RT: CT=500/500 | Full=500/500 (fb=0) | Tamper=50/50 | avg_tries=1.00
+   median us: KeyGen=27433.5 (27.43 ms) | Enc(cached,500)=14.8 | Enc(uncached,50)=158.0 | Dec(CT,500)=78.4
+   Dudect (N=10000/cls, 5 keys, flat): Enc |t_crop95|=0.96 |t_raw|=0.10 (m0=14.7, m1=14.7 us) | Dec |t_crop95|=2.10 |t_raw|=1.68 (m0=79.0, m1=78.9 us)
+-----------------------------------------------------------------------------------------
+[ML-KEM-512 (OpenSSL 3.6.3)] wire=800+768=1568 B | RT=500/500 | Tamper=50/50 | median us: KeyGen=13.0, Enc=9.7, Dec=15.2
+ALL CT KEM24 + OPENSSL ML-KEM-512 BENCHMARKS COMPLETE.

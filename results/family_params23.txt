@@ -1,0 +1,29 @@
+R23 Dual-Parameter Family (KEM824 + KEM875) & Sub-800B Record (KEM797)
+Exact Integer & Directed Rational Verification
+==============================================================================
+Exact sub-Gaussian proofs: width-3 gamma=8/3 PASS (term-by-term Taylor); width-4 gamma=5 PASS (cosh(2s)cosh(s)).
+Exact prices10.inc directed check: PASS (83,025 normalizers, 81 moments).
+
+[KEM824] Primary (zero-rejection odd Fermat-type q=3*43)
+  Wire: pk=448 B (C.bit_len=3579, U0.bit_len=3579) + r=28 B + body=348 B (43^512 bit_len=2779) = 824 B (joint min=6581b -> 823 B, max=6582b)
+  Ring: q=129 (mod 3: 2x deg-256, mod 43: 2x deg-256), non-unit prob <= 1.439e-122
+  Quantizer: width-3 (A=43, discarded=None), exact gamma=8/3, max_enc_attempts=1, p_acc=1.000000
+  Secret: wf=115, g=(145, 15) (||g||^2=205), SNR1=5.703, SNR2=13.85
+  DFR Cert: K_q=48015, B=23 (L=2^23), cap=51, exponent=201.6133, -log2(DFR upper bound) >= 200.27 (approx 200.272592) > 200 PASS
+  Overflow: max_b_ceil=665, cross_sq_max=105b (<127b), 128-bit checks PASS
+
+[KEM875] Prime-NTT Alternative (prime q=193, native 32-pt NTT)
+  Wire: pk=485 B (C.bit_len=3877, U0.bit_len=3877) + r=32 B + body=358 B (48^512 bit_len=2860) = 875 B (joint min=6992b -> 874 B, max=6992b)
+  Ring: q=193 (mod 193: 32x deg-16), non-unit prob <= 8.635e-36
+  Quantizer: width-4 (A=48, discarded=4), exact gamma=5/1, max_enc_attempts=2048, p_acc=0.069966
+  Secret: wf=145, g=(250, 60) (||g||^2=490), SNR1=5.537, SNR2=15.59
+  DFR Cert: K_q=107477, B=25 (L=2^25), cap=74, exponent=200.6133, -log2(DFR upper bound) >= 200.61 (approx 200.610220) > 200 PASS
+  Overflow: max_b_ceil=1487, cross_sq_max=103b (<127b), 128-bit checks PASS
+
+[KEM797] Sub-800B Record (zero-rejection odd q=3*37)
+  Wire: pk=434 B (C.bit_len=3468, U0.bit_len=3468) + r=29 B + body=334 B (37^512 bit_len=2668) = 797 B (joint min=6367b -> 796 B, max=6368b)
+  Ring: q=111 (mod 3: 2x deg-256, mod 37: 2x deg-256), non-unit prob <= 1.439e-122
+  Quantizer: width-3 (A=37, discarded=None), exact gamma=8/3, max_enc_attempts=1, p_acc=1.000000
+  Secret: wf=109, g=(117, 5) (||g||^2=137), SNR1=5.367, SNR2=12.66
+  DFR Cert: K_q=35550, B=26 (L=2^26), cap=85, exponent=200.6133, -log2(DFR upper bound) >= 200.57 (approx 200.577100) > 200 PASS
+  Overflow: max_b_ceil=492, cross_sq_max=104b (<127b), 128-bit checks PASS

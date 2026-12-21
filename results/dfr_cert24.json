@@ -1,0 +1,161 @@
+{
+  "KEM824": {
+    "keys_audited": 5,
+    "all_pass": true,
+    "worst_cert_floor": "200.86",
+    "best_cert_floor": "200.99",
+    "keys": [
+      {
+        "key_idx": 0,
+        "moment_raw_scaled": 48513803,
+        "moment_upper_2dec": "46.27",
+        "cap": 51,
+        "min_slope": 62,
+        "energy_limit": 1270338,
+        "cert_neg_log2_dfr_ub_floor": "200.96"
+      },
+      {
+        "key_idx": 1,
+        "moment_raw_scaled": 40177142,
+        "moment_upper_2dec": "38.32",
+        "cap": 51,
+        "min_slope": 62,
+        "energy_limit": 1502042,
+        "cert_neg_log2_dfr_ub_floor": "200.99"
+      },
+      {
+        "key_idx": 2,
+        "moment_raw_scaled": 46267289,
+        "moment_upper_2dec": "44.13",
+        "cap": 51,
+        "min_slope": 62,
+        "energy_limit": 1390754,
+        "cert_neg_log2_dfr_ub_floor": "200.98"
+      },
+      {
+        "key_idx": 3,
+        "moment_raw_scaled": 40144804,
+        "moment_upper_2dec": "38.29",
+        "cap": 51,
+        "min_slope": 62,
+        "energy_limit": 1356792,
+        "cert_neg_log2_dfr_ub_floor": "200.99"
+      },
+      {
+        "key_idx": 4,
+        "moment_raw_scaled": 50568320,
+        "moment_upper_2dec": "48.23",
+        "cap": 51,
+        "min_slope": 62,
+        "energy_limit": 1265858,
+        "cert_neg_log2_dfr_ub_floor": "200.86"
+      }
+    ]
+  },
+  "KEM875": {
+    "keys_audited": 5,
+    "all_pass": true,
+    "worst_cert_floor": "204.79",
+    "best_cert_floor": "209.49",
+    "keys": [
+      {
+        "key_idx": 0,
+        "moment_raw_scaled": 65060046,
+        "moment_upper_2dec": "62.05",
+        "cap": 74,
+        "min_slope": 58,
+        "energy_limit": 3156044,
+        "cert_neg_log2_dfr_ub_floor": "209.33"
+      },
+      {
+        "key_idx": 1,
+        "moment_raw_scaled": 55016260,
+        "moment_upper_2dec": "52.47",
+        "cap": 74,
+        "min_slope": 58,
+        "energy_limit": 3403600,
+        "cert_neg_log2_dfr_ub_floor": "209.49"
+      },
+      {
+        "key_idx": 2,
+        "moment_raw_scaled": 68643182,
+        "moment_upper_2dec": "65.47",
+        "cap": 74,
+        "min_slope": 58,
+        "energy_limit": 3255764,
+        "cert_neg_log2_dfr_ub_floor": "208.31"
+      },
+      {
+        "key_idx": 3,
+        "moment_raw_scaled": 64468495,
+        "moment_upper_2dec": "61.49",
+        "cap": 74,
+        "min_slope": 58,
+        "energy_limit": 3538070,
+        "cert_neg_log2_dfr_ub_floor": "209.38"
+      },
+      {
+        "key_idx": 4,
+        "moment_raw_scaled": 73148132,
+        "moment_upper_2dec": "69.76",
+        "cap": 74,
+        "min_slope": 58,
+        "energy_limit": 3346874,
+        "cert_neg_log2_dfr_ub_floor": "204.79"
+      }
+    ]
+  },
+  "KEM797": {
+    "keys_audited": 5,
+    "all_pass": true,
+    "worst_cert_floor": "200.61",
+    "best_cert_floor": "205.91",
+    "keys": [
+      {
+        "key_idx": 0,
+        "moment_raw_scaled": 89091616,
+        "moment_upper_2dec": "84.97",
+        "cap": 85,
+        "min_slope": 55,
+        "energy_limit": 1141268,
+        "cert_neg_log2_dfr_ub_floor": "200.61"
+      },
+      {
+        "key_idx": 1,
+        "moment_raw_scaled": 85769473,
+        "moment_upper_2dec": "81.80",
+        "cap": 85,
+        "min_slope": 55,
+        "energy_limit": 1109344,
+        "cert_neg_log2_dfr_ub_floor": "203.51"
+      },
+      {
+        "key_idx": 2,
+        "moment_raw_scaled": 83456046,
+        "moment_upper_2dec": "79.59",
+        "cap": 85,
+        "min_slope": 55,
+        "energy_limit": 1211126,
+        "cert_neg_log2_dfr_ub_floor": "204.96"
+      },
+      {
+        "key_idx": 3,
+        "moment_raw_scaled": 81777474,
+        "moment_upper_2dec": "77.99",
+        "cap": 85,
+        "min_slope": 55,
+        "energy_limit": 1171582,
+        "cert_neg_log2_dfr_ub_floor": "205.52"
+      },
+      {
+        "key_idx": 4,
+        "moment_raw_scaled": 69875161,
+        "moment_upper_2dec": "66.64",
+        "cap": 85,
+        "min_slope": 55,
+        "energy_limit": 1286370,
+        "cert_neg_log2_dfr_ub_floor": "205.91"
+      }
+    ]
+  }
+}

@@ -1,0 +1,32 @@
+R24 Independent Per-Key Exact-Integer DFR Certificate Audit Report (Zero Floating Point)
+========================================================================================
+Verified prices10.inc via pure exact integers (83,025 normalizers, 81 moments, 7^11 histogram): PASS
+
+[KEM824] Independently audited 5/5 real accepted keys (strict zero-float Python int): 100% PASS
+  Checks per key: schema/types, f,g,h units mod q, gF-fG=2q, fh=g mod q, 72*norm<=Kq*den, 1024/1024 slopes, cross-cov, moment<=cap, Hanson-Wright
+  Max moment: 48.23/51 | certified per-key -log2(DFR_ub) floor range: [200.86, 200.99] (all > 200)
+    key #0: moment<=46.27/51 (raw=48513803), min_slope=62, energy_lim=1270338, certified -log2(DFR_ub) >= 200.96
+    key #1: moment<=38.32/51 (raw=40177142), min_slope=62, energy_lim=1502042, certified -log2(DFR_ub) >= 200.99
+    key #2: moment<=44.13/51 (raw=46267289), min_slope=62, energy_lim=1390754, certified -log2(DFR_ub) >= 200.98
+    key #3: moment<=38.29/51 (raw=40144804), min_slope=62, energy_lim=1356792, certified -log2(DFR_ub) >= 200.99
+    key #4: moment<=48.23/51 (raw=50568320), min_slope=62, energy_lim=1265858, certified -log2(DFR_ub) >= 200.86
+
+[KEM875] Independently audited 5/5 real accepted keys (strict zero-float Python int): 100% PASS
+  Checks per key: schema/types, f,g,h units mod q, gF-fG=2q, fh=g mod q, 72*norm<=Kq*den, 1024/1024 slopes, cross-cov, moment<=cap, Hanson-Wright
+  Max moment: 69.76/74 | certified per-key -log2(DFR_ub) floor range: [204.79, 209.49] (all > 200)
+    key #0: moment<=62.05/74 (raw=65060046), min_slope=58, energy_lim=3156044, certified -log2(DFR_ub) >= 209.33
+    key #1: moment<=52.47/74 (raw=55016260), min_slope=58, energy_lim=3403600, certified -log2(DFR_ub) >= 209.49
+    key #2: moment<=65.47/74 (raw=68643182), min_slope=58, energy_lim=3255764, certified -log2(DFR_ub) >= 208.31
+    key #3: moment<=61.49/74 (raw=64468495), min_slope=58, energy_lim=3538070, certified -log2(DFR_ub) >= 209.38
+    key #4: moment<=69.76/74 (raw=73148132), min_slope=58, energy_lim=3346874, certified -log2(DFR_ub) >= 204.79
+
+[KEM797] Independently audited 5/5 real accepted keys (strict zero-float Python int): 100% PASS
+  Checks per key: schema/types, f,g,h units mod q, gF-fG=2q, fh=g mod q, 72*norm<=Kq*den, 1024/1024 slopes, cross-cov, moment<=cap, Hanson-Wright
+  Max moment: 84.97/85 | certified per-key -log2(DFR_ub) floor range: [200.61, 205.91] (all > 200)
+    key #0: moment<=84.97/85 (raw=89091616), min_slope=55, energy_lim=1141268, certified -log2(DFR_ub) >= 200.61
+    key #1: moment<=81.80/85 (raw=85769473), min_slope=55, energy_lim=1109344, certified -log2(DFR_ub) >= 203.51
+    key #2: moment<=79.59/85 (raw=83456046), min_slope=55, energy_lim=1211126, certified -log2(DFR_ub) >= 204.96
+    key #3: moment<=77.99/85 (raw=81777474), min_slope=55, energy_lim=1171582, certified -log2(DFR_ub) >= 205.52
+    key #4: moment<=66.64/85 (raw=69875161), min_slope=55, energy_lim=1286370, certified -log2(DFR_ub) >= 205.91
+
+ALL 15/15 KEYS PASS INDEPENDENT ZERO-FLOAT EXACT-INTEGER AUDIT.

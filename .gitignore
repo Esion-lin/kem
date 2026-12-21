@@ -1,0 +1,17 @@
+# Build outputs and compiled binaries
+build/
+bench/bench_kem24
+bench/eval_large24
+bench/bench_end512
+bench/bench_fcl512
+*.o
+*.dSYM/
+
+# Python caches
+__pycache__/
+*.py[cod]
+
+# OS / editor artifacts
+.DS_Store
+*.swp
+*~

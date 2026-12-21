@@ -1,0 +1,1 @@
+[FCL-ML-KEM-512 (Ref C)]     wire=800+704=1504 B | RT=500/500 | Tamper=50/50 | median us: KeyGen=31.0, Enc=18.0, Dec=24.0

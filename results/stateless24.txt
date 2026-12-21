@@ -1,0 +1,37 @@
+R24 Self-Contained Zero-QRAM Stateless IND-CCA2 Reduction + Executed Netlist Report
+====================================================================================
+Clean-WOW Sandwich Lemma regression (27 entangled unitaries): PASS (max P0 ratio=0.9205 <= 1, max cross ratio=0.8309 <= 1)
+Executed {NOT, CNOT, Toffoli} Primitive Netlists (100% PASS):
+  mod-65537 (17-bit Fermat): add=304g/154a, sub=295g/172a, pow2-shift(max k=1..15)=406g/231a, Karatsuba-mul=3147g/2057a
+  signed17->mod129: 1532g/658a | signed17->mod111: 1452g/688a
+  mod-193 (8-bit native):    add=139g/73a, sub=145g/82a, mul=1424g/736a
+  mod-129 / mod-111 add:     add129=142g/73a, add111=112g/64a
+  word16->mod q pre-stage:   q129=1110g, q193=1089g, q111=1063g
+  10-bit compact pre-stage:  184g/122a | 19-bit MUX: 42g/21a
+  exhaustive cell mappers:   q129(w3)=324g, q111(w3)=264g, q193(w4)=168g
+  FIPS-202 Keccak-f[1600]:   24-rd=245,846g/53,760a | 1 perm rev=499,692g (SHAKE256 vs hashlib 6/6 PASS)
+  Functional bit-exact:      NTT-65537 (1568 gen-muls, 2018 pow2-shifts, 1009 negs) 16/16 PASS; NTT-193 (1568 NTT muls) 16/16 PASS; Compaction & Base-A 64/64 PASS.
+
+[KEM824] 512-pt Fermat NTT mod 65537 + red-129 | A=43 | r=28 B | L=2^23 | SHAKE perms=93
+  Subcircuits (fwd): poly=12,827,267g (<2^23.62, pk-setup=6,016,942g), compact=1,755,136g, Base-43=13,041,354g (<2^23.64), quant=249,728g
+  Clean rev calls:   EncCheck=55,763,354g (<2^25.74), D512=26,170,374g (<2^24.65), qPRF_grp=46,471,356g
+  Quantum fixed-wire (Q=2^80, ZERO QRAM): QROM 4x<2^108.71, 6x<2^109.29 | Std+qPRF 4x<2^109.22, 6x<2^109.80 (ALL < 2^110 PASS!)
+  Extra space:       6x straight=19,229,723 (<2^25) | 4x purified<2^95 | classical=109,184 (<2^18 bits)
+  Classical gate+PRF: T_A=2^128 -> <2^134.62 (2^19/q) / <2^136.61 (2^17/q) | Cat1 2^143 -> <2^149.62
+  Exact sim bounds:  B_C^st <= 1.5219e-19 | B_Q^st <= 7.6794e-06 (2Q*chi<=7.630e-06, coll_res<=4.991e-08, omit<=6.561e-11)
+
+[KEM875] 16x32-pt native NTT mod 193 | A=48 | r=32 B | L=2^25 | SHAKE perms=93
+  Subcircuits (fwd): poly=9,770,144g (<2^23.22, pk-setup=2,209,024g), compact=1,733,632g, Base-48=13,723,483g (<2^23.72), quant=168,640g
+  Clean rev calls:   EncCheck=50,808,182g (<2^25.60), D512=19,893,952g (<2^24.25), qPRF_grp=46,471,356g
+  Quantum fixed-wire (Q=2^80, ZERO QRAM): QROM 4x<2^108.45, 6x<2^109.04 | Std+qPRF 4x<2^109.05, 6x<2^109.63 (ALL < 2^110 PASS!)
+  Extra space:       6x straight=16,937,854 (<2^25) | 4x purified<2^95 | classical=110,072 (<2^18 bits)
+  Classical gate+PRF: T_A=2^128 -> <2^134.55 (2^19/q) / <2^136.54 (2^17/q) | Cat1 2^143 -> <2^149.55
+  Exact sim bounds:  B_C^st <= 9.5326e-22 | B_Q^st <= 3.6388e-10 (2Q*chi<=2.329e-10, coll_res<=4.648e-17, omit<=1.311e-10)
+
+[KEM797] 512-pt Fermat NTT mod 65537 + red-111 | A=37 | r=29 B | L=2^26 | SHAKE perms=93
+  Subcircuits (fwd): poly=12,786,307g (<2^23.61, pk-setup=6,016,942g), compact=1,707,008g, Base-37=12,177,615g (<2^23.54), quant=203,200g
+  Clean rev calls:   EncCheck=53,764,644g (<2^25.69), D512=25,995,398g (<2^24.64), qPRF_grp=46,471,356g
+  Quantum fixed-wire (Q=2^80, ZERO QRAM): QROM 4x<2^108.68, 6x<2^109.26 | Std+qPRF 4x<2^109.20, 6x<2^109.78 (ALL < 2^110 PASS!)
+  Extra space:       6x straight=18,695,446 (<2^25) | 4x purified<2^95 | classical=108,296 (<2^18 bits)
+  Classical gate+PRF: T_A=2^128 -> <2^134.60 (2^19/q) / <2^136.59 (2^17/q) | Cat1 2^143 -> <2^149.60
+  Exact sim bounds:  B_C^st <= 5.6943e-21 | B_Q^st <= 1.3504e-06 (2Q*chi<=1.349e-06, coll_res<=1.560e-09, omit<=1.311e-10)

@@ -1,0 +1,8 @@
+R24 Large-Sample Acceptance (500 trials) & Decapsulation Evaluation (20,000 CTs/profile)
+========================================================================================
+[KEM824] alpha=440/500 (88.00%) | N=20000 honest CTs: ct_decaps_fixed=20000/20000 (misses=0) | decaps_full=20000/20000 (fallbacks=0)
+   decaps_full us: median=77.7, mean=79.5, p99=96.5, p99.9=105.5, max=211.4 (avg_fb=N/A)
+[KEM875] alpha=444/500 (88.80%) | N=20000 honest CTs: ct_decaps_fixed=20000/20000 (misses=0) | decaps_full=20000/20000 (fallbacks=0)
+   decaps_full us: median=77.4, mean=79.6, p99=97.1, p99.9=108.1, max=127.1 (avg_fb=N/A)
+[KEM797] alpha=359/500 (71.80%) | N=20000 honest CTs: ct_decaps_fixed=20000/20000 (misses=0) | decaps_full=20000/20000 (fallbacks=0)
+   decaps_full us: median=78.0, mean=80.1, p99=97.7, p99.9=109.5, max=131.1 (avg_fb=N/A)
