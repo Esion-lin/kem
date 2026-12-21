@@ -1,0 +1,6 @@
+name = "KemFormal"
+version = "0.1.0"
+defaultTargets = ["KemFormal"]
+
+[[lean_lib]]
+name = "KemFormal"

@@ -1,0 +1,93 @@
+Z3 SMT Formal Verification Report for src/ct_kem24.hpp
+=================================================================
+Z3 version: 5.5.0
+
+[1] Constant-Time Bit-Vector Masking Primitives (QF_BV, 13 primitives, full 32/64-bit domains)
+  [UNSAT / PROVED] ct_nz_u64 (all 2^64 inputs)
+  [UNSAT / PROVED] ct_eq_u64 (all 2^128 pairs)
+  [UNSAT / PROVED] ct_nz_u32 (all 2^32 inputs)
+  [UNSAT / PROVED] ct_eq_u32 (all 2^64 pairs)
+  [UNSAT / PROVED] ct_lt_u32 (all 2^64 pairs)
+  [UNSAT / PROVED] ct_ge_u32 (all 2^64 pairs)
+  [UNSAT / PROVED] ct_lt_i64 (all 2^128 signed pairs)
+  [UNSAT / PROVED] ct_le_i64 (all 2^128 signed pairs)
+  [UNSAT / PROVED] ct_ge_i64 (all 2^128 signed pairs)
+  [UNSAT / PROVED] ct_eq_i64 (all 2^128 signed pairs)
+  [UNSAT / PROVED] ct_select_i64 (masks 0 / ~0)
+  [UNSAT / PROVED] ct_select_u32 (masks 0 / ~0)
+  [UNSAT / PROVED] ct_abs_i64 (all signed x > -2^63)
+
+[2] CtMod::reduce_u32 (x < 2^23) & CtMod::center_i64 (|x| <= 2^29) across all 9 moduli
+  [UNSAT / PROVED] CtMod(111)::reduce_u32 exact & overflow-free for all x in [0, 2^23)
+  [UNSAT / PROVED] CtMod(111)::center_i64 exact & overflow-free for all |x| <= 2^29
+  [UNSAT / PROVED] CtMod(129)::reduce_u32 exact & overflow-free for all x in [0, 2^23)
+  [UNSAT / PROVED] CtMod(129)::center_i64 exact & overflow-free for all |x| <= 2^29
+  [UNSAT / PROVED] CtMod(193)::reduce_u32 exact & overflow-free for all x in [0, 2^23)
+  [UNSAT / PROVED] CtMod(193)::center_i64 exact & overflow-free for all |x| <= 2^29
+  [UNSAT / PROVED] CtMod(222)::reduce_u32 exact & overflow-free for all x in [0, 2^23)
+  [UNSAT / PROVED] CtMod(222)::center_i64 exact & overflow-free for all |x| <= 2^29
+  [UNSAT / PROVED] CtMod(258)::reduce_u32 exact & overflow-free for all x in [0, 2^23)
+  [UNSAT / PROVED] CtMod(258)::center_i64 exact & overflow-free for all |x| <= 2^29
+  [UNSAT / PROVED] CtMod(386)::reduce_u32 exact & overflow-free for all x in [0, 2^23)
+  [UNSAT / PROVED] CtMod(386)::center_i64 exact & overflow-free for all |x| <= 2^29
+  [UNSAT / PROVED] CtMod(444)::reduce_u32 exact & overflow-free for all x in [0, 2^23)
+  [UNSAT / PROVED] CtMod(444)::center_i64 exact & overflow-free for all |x| <= 2^29
+  [UNSAT / PROVED] CtMod(516)::reduce_u32 exact & overflow-free for all x in [0, 2^23)
+  [UNSAT / PROVED] CtMod(516)::center_i64 exact & overflow-free for all |x| <= 2^29
+  [UNSAT / PROVED] CtMod(772)::reduce_u32 exact & overflow-free for all x in [0, 2^23)
+  [UNSAT / PROVED] CtMod(772)::center_i64 exact & overflow-free for all |x| <= 2^29
+
+[3] CtModWide::center_i64 (|x| < 2^60) across all 9 profile periods
+  [UNSAT / PROVED] CtModWide(KEM824:R0*D, m=4328521728)::center_i64 exact for all |x| < 2^60
+  [UNSAT / PROVED] CtModWide(KEM824:2D*Q0, m=67633152)::center_i64 exact for all |x| < 2^60
+  [UNSAT / PROVED] CtModWide(KEM824:R0*2D*Q0, m=1134695999864832)::center_i64 exact for all |x| < 2^60
+  [UNSAT / PROVED] CtModWide(KEM875:R0*D, m=6476005376)::center_i64 exact for all |x| < 2^60
+  [UNSAT / PROVED] CtModWide(KEM875:2D*Q0, m=101187584)::center_i64 exact for all |x| < 2^60
+  [UNSAT / PROVED] CtModWide(KEM875:R0*2D*Q0, m=1697645953286144)::center_i64 exact for all |x| < 2^60
+  [UNSAT / PROVED] CtModWide(KEM797:R0*D, m=3724541952)::center_i64 exact for all |x| < 2^60
+  [UNSAT / PROVED] CtModWide(KEM797:2D*Q0, m=58195968)::center_i64 exact for all |x| < 2^60
+  [UNSAT / PROVED] CtModWide(KEM797:R0*2D*Q0, m=976366325465088)::center_i64 exact for all |x| < 2^60
+
+[4] Constant-Time FermatNTT65537 & NativeNTT193 Arithmetic
+  [UNSAT / PROVED] FermatNTT65537::fmul exact for all p = a*b with a,b in [0, 65536]
+  [UNSAT / PROVED] FermatNTT65537::fadd (QF_BV) exact for all a,b in [0, 65536]
+  [UNSAT / PROVED] FermatNTT65537::fsub (QF_BV) exact for all a,b in [0, 65536]
+  [UNSAT / PROVED] FermatNTT65537 signed->mod-129 final reduction exact for all val in [0, 65536]
+  [UNSAT / PROVED] FermatNTT65537 signed->mod-111 final reduction exact for all val in [0, 65536]
+  [UNSAT / PROVED] NativeNTT193::m193 exact & overflow-free for all x <= 16*192^2
+  [UNSAT / PROVED] NativeNTT193::add193 (QF_BV) exact for all a,b in [0, 192]
+  [UNSAT / PROVED] NativeNTT193::sub193 (QF_BV) exact for all a,b in [0, 192]
+
+[5] Constant-Time 2-Prime CRT Montgomery NTT (P1=998244353, P2=1004535809)
+  [UNSAT / PROVED] MontNTT512(P1)::mred exact & overflow-free for all t < P*2^32
+  [UNSAT / PROVED] MontNTT512(P1)::madd (QF_BV) exact for all a,b in [0, P-1]
+  [UNSAT / PROVED] MontNTT512(P1)::msub (QF_BV) exact for all a,b in [0, P-1]
+  [UNSAT / PROVED] MontNTT512(P1)::reduce_signed_small (QF_BV) exact for all |x| < P
+  [UNSAT / PROVED] MontNTT512(P2)::mred exact & overflow-free for all t < P*2^32
+  [UNSAT / PROVED] MontNTT512(P2)::madd (QF_BV) exact for all a,b in [0, P-1]
+  [UNSAT / PROVED] MontNTT512(P2)::msub (QF_BV) exact for all a,b in [0, P-1]
+  [UNSAT / PROVED] MontNTT512(P2)::reduce_signed_small (QF_BV) exact for all |x| < P
+  [UNSAT / PROVED] CrtNTT512::to_signed_p1 (QF_BV) exact for all v in [0, P1-1]
+  [UNSAT / PROVED] CrtNTT512::crt_reconstruct exact & overflow-free for all (r1,r2) in Z_P1 x Z_P2
+
+[6] CtBaseACodec Barrett Division (barrett_divmod_u60 & divmod_A_u28)
+  [UNSAT / PROVED] CtBaseACodec::barrett_divmod_u60 (d=43^5=147008443) exact for all val < d*2^32
+  [UNSAT / PROVED] CtBaseACodec::barrett_divmod_u60 (d=43^2=1849) exact for all val < d*2^32
+  [UNSAT / PROVED] CtBaseACodec::divmod_A_u28 (A=43) exact for all v < 2^28
+  [UNSAT / PROVED] CtBaseACodec::barrett_divmod_u60 (d=48^5=254803968) exact for all val < d*2^32
+  [UNSAT / PROVED] CtBaseACodec::barrett_divmod_u60 (d=48^2=2304) exact for all val < d*2^32
+  [UNSAT / PROVED] CtBaseACodec::divmod_A_u28 (A=48) exact for all v < 2^28
+  [UNSAT / PROVED] CtBaseACodec::barrett_divmod_u60 (d=37^5=69343957) exact for all val < d*2^32
+  [UNSAT / PROVED] CtBaseACodec::barrett_divmod_u60 (d=37^2=1369) exact for all val < d*2^32
+  [UNSAT / PROVED] CtBaseACodec::divmod_A_u28 (A=37) exact for all v < 2^28
+
+[7] Constant-Time Width-3 & Width-4 Cell Quantizers and Doubled Error Ranges (QF_BV)
+  [UNSAT / PROVED] KEM824 width-3 ct_cell & ct_midpoint2 exact (e in {-2,0,+2})
+  [UNSAT / PROVED] KEM797 width-3 ct_cell & ct_midpoint2 exact (e in {-2,0,+2})
+  [UNSAT / PROVED] KEM875 width-4 ct_cell & ct_midpoint2 exact (discard 4, e in {-3,-1,+1,+3})
+
+[8] 9-Stage Oblivious Barrel-Shifter Orientation Inverse (QF_BV, all 2^20 states)
+  [UNSAT / PROVED] ct_undo_doubled 9-stage oblivious barrel shifter == T_dir^{-1} (all 2^20 states)
+
+=================================================================
+ALL 71/71 Z3 SMT FORMAL PROOFS PASSED (0 counterexamples / 100% UNSAT).

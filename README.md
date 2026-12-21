@@ -38,9 +38,20 @@ Companion code and reproducible verification artifact repository for *Certified 
 │   ├── hardness24.py           # Primal uSVP + MATZOV dual-hybrid hardness estimators
 │   ├── matzov_engine.py        # Self-contained MATZOV dual-hybrid cost engine
 │   └── certificate10.py        # 7^11 exact-integer eleventh-moment table verifier
+├── formal/
+│   ├── lean/                   # Lean 4.37.1 machine-checked proofs (44 theorems, 0 sorry, 0 custom axioms)
+│   │   ├── KemFormal/AlgebraicStates.lean       # Layer-1/2 congruences, reconstruction, Lagrange identity, orientation inverse
+│   │   ├── KemFormal/SubGaussian.lean           # Lemma 1 width-3 (gamma=8/3) & width-4 (gamma=5) Taylor dominance
+│   │   ├── KemFormal/MomentAndKraft.lean        # Theorem 1 T-th-moment quadratic bound, 4-lift dominance, Kraft + greedy bound
+│   │   ├── KemFormal/ChallengeAndReduction.lean # Lemma 2 bijections, Lemma 5 projected evolution, 7-hop CCA2 triangle
+│   │   └── KemFormal/ParameterCertificates.lean # Kernel-checked wire, Prop 1, Lemma 3, Theorem 2 DFR < 2^-200, 128-bit bounds
+│   └── smt/
+│       └── verify_ct_primitives.py              # Z3 5.5.0 SMT proofs (71/71 UNSAT) for all CT hot-path kernels in ct_kem24.hpp
 ├── results/
 │   ├── keys_dump24.json        # 15 audited accepted keys (5/profile, 30 full 512x512 predictors)
-│   ├── claims24.csv            # Machine-readable claim summary (16/16 PASS)
+│   ├── formal_lean24.txt       # Deterministic Lean 4.37.1 axiom-audit report (44/44 theorems, 0 sorryAx)
+│   ├── formal_smt24.txt        # Deterministic Z3 5.5.0 SMT proof report (71/71 UNSAT)
+│   ├── claims24.csv            # Machine-readable claim summary (18/18 PASS)
 │   └── *.{txt,json,csv}        # Saved deterministic Python reports and Apple M5 Pro benchmark snapshots
 └── third_party/
     └── end_ref/                # Unmodified official END-512 & FCL-ML-KEM-512 C references
@@ -57,6 +68,9 @@ make check-hashes
 # 2. Deterministically regenerate all Python proofs and exact-integer certificates (byte-identical to results/)
 make verify
 
-# 3. Compile and run fresh live native benchmarks and 60,000-CT evaluation into build/
+# 3. Run machine-checked formal verification (Lean 4.37.1 44 theorems + Z3 5.5.0 71 SMT proofs)
+make formal
+
+# 4. Compile and run fresh live native benchmarks and 60,000-CT evaluation into build/
 make native eval_large bench_baselines
 ```

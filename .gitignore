@@ -1,5 +1,6 @@
 # Build outputs and compiled binaries
 build/
+formal/lean/.lake/
 bench/bench_kem24
 bench/eval_large24
 bench/bench_end512

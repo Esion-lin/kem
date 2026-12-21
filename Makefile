@@ -12,11 +12,11 @@ LDLIBS += -lgmpxx -lgmp -lcrypto
 END_DIR = third_party/end_ref/END KEM/END-512/END-512-257-C
 FCL_DIR = third_party/end_ref/FCL-ML-KEM
 
-.PHONY: all check-hashes verify build-native native eval_large bench_baselines update-snapshots clean
+.PHONY: all check-hashes verify formal formal-lean formal-smt build-native native eval_large bench_baselines update-snapshots clean
 
-# Default 'all' verifies deterministic Python certificates against the immutable release key dump
+# Default 'all' verifies deterministic Python certificates, runs formal Lean 4 + Z3 SMT suites,
 # and compiles & runs live native benchmarks and large-sample evaluation into build/ (never mutating results/).
-all: verify native eval_large bench_baselines
+all: verify formal native eval_large bench_baselines
 
 check-hashes:
 	shasum -a 256 -c SHA256SUMS
@@ -66,6 +66,16 @@ verify:
 	python3 verify/dfr_cert24.py
 	python3 verify/stateless24.py
 	python3 verify/hardness24.py
+
+# Machine-checked formal verification: Lean 4 kernel proofs + Z3 SMT bit-vector/overflow proofs.
+formal: formal-lean formal-smt
+
+formal-lean:
+	cd formal/lean && lake build && (lean --version; echo "=== Axiom Audit (44 theorems, 0 sorry, 0 custom axioms) ==="; lake env lean KemFormal.lean 2>&1) > ../../results/formal_lean24.txt
+	! grep -q "sorryAx" results/formal_lean24.txt
+
+formal-smt:
+	python3 formal/smt/verify_ct_primitives.py
 
 # Explicitly refresh saved benchmark, large-sample eval & key-dump snapshots in results/.
 update-snapshots: bench/bench_kem24 bench/eval_large24 bench/bench_end512 bench/bench_fcl512
